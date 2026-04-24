@@ -4,7 +4,6 @@ import shopify, {
   sessionStorage,
   apiVersion,
 } from "../shopify.server";
-import prisma from "../db.server";
 
 export const action = async ({ request }) => {
   console.log("[customers/create] webhook received");
@@ -211,49 +210,7 @@ export const action = async ({ request }) => {
       );
     }
 
-    // 3) Store referral code in Prisma database
-    try {
-      const existingCode = await prisma.referralCode.findUnique({
-        where: { customerId: adminGraphqlId },
-      });
 
-      if (existingCode) {
-        console.log(
-          "[customers/create] ReferralCode already exists for customer:",
-          adminGraphqlId,
-        );
-      } else {
-        const newReferralCode = await prisma.referralCode.create({
-          data: {
-            customerId: adminGraphqlId,
-            code: referralCode,
-          },
-        });
-
-        console.log(
-          "[customers/create] Created ReferralCode record:",
-          newReferralCode.id,
-        );
-
-        // 4) Create initial Wallet record for this customer
-        const newWallet = await prisma.wallet.create({
-          data: {
-            referralCodeId: newReferralCode.id,
-            customerId: adminGraphqlId,
-            totalCredits: 0,
-            pendingCredits: 0,
-            approvedCredits: 0,
-          },
-        });
-
-        console.log("[customers/create] Created Wallet record:", newWallet.id);
-      }
-    } catch (prismaError) {
-      console.error(
-        "[customers/create] Error storing referral code in database:",
-        prismaError,
-      );
-    }
 
   } catch (error) {
     console.error(
