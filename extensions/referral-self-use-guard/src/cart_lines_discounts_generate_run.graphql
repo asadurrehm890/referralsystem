@@ -1,0 +1,18 @@
+# extensions/referral-self-use-guard/src/cart_lines_discounts_generate_run.graphql
+
+query CartLinesDiscountsGenerateRunInput {
+  cart {
+    buyerIdentity {
+      customer {
+        id
+        metafield(namespace: "app--351696388097", key: "referral_code") {
+          value
+        }
+      }
+    }
+  }
+  enteredDiscountCodes {
+    code
+    rejectable
+  }
+}

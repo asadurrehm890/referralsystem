@@ -1,0 +1,19 @@
+# extensions/customer-referral-code/shopify.extension.toml
+
+api_version = "2026-01"
+
+[[extensions]]
+name = "customer-referral-code"
+handle = "customer-referral-code"
+type = "ui_extension"
+uid = "3dde4083-4c5b-db91-727b-031d1aa8a23e84d21db3"
+
+# Render on the customer profile page as a block
+[[extensions.targeting]]
+module = "./src/ProfileReferralBlock.jsx"
+target = "customer-account.profile.block.render"
+
+[extensions.capabilities]
+# Allow GraphQL access to the customer context (Storefront API)
+api_access = true
+# network_access = true  # Only enable if you need external fetch()

@@ -1,0 +1,22 @@
+{
+  "cart": {
+    "buyerIdentity": {
+      "customer": {
+        "id": "gid://Shopify/Customer/123",
+        "metafield": {
+          "value": "BURDA-alice12345"
+        }
+      }
+    }
+  },
+  "enteredDiscountCodes": [
+    {
+      "code": "BURDA-alice12345",
+      "rejectable": true
+    },
+    {
+      "code": "BURDA-someoneelse",
+      "rejectable": true
+    }
+  ]
+}
